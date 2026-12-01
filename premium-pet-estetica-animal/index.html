@@ -45,9 +45,16 @@ h1,h2,h3{font-family:var(--fh);line-height:1.08;letter-spacing:-.01em}
 .nav a:not(.btn):hover{color:var(--accent)}
 .nav .btn{padding:11px 20px;font-size:.92rem}
 /* hero */
-.hero{position:relative;min-height:min(100svh,860px);display:flex;align-items:flex-end;color:#fff;isolation:isolate;overflow:hidden;padding:130px 0 70px}
+.hero{position:relative;min-height:min(86svh,760px);display:flex;align-items:center;color:#fff;isolation:isolate;overflow:hidden;padding:120px 0 80px}
 .hero-bg{position:absolute;inset:0;z-index:-2;background:var(--deep) url('https://images.unsplash.com/photo-1611173622933-91942d394b04?auto=format&fit=crop&w=1600&q=70') center/cover;animation:kb 18s var(--ease) both}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1)}}
+/* hero dividido: texto + foto emoldurada (fotos verticais, sem cortar) */
+.hero.split{background:radial-gradient(120% 90% at 85% 10%,color-mix(in srgb,var(--accent) 45%,var(--deep)) 0%,var(--deep) 60%)}
+.hero.split::after{display:none}
+.hero.split .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero-foto{position:relative}
+.hero-foto img{width:100%;max-height:600px;aspect-ratio:4/5;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.hero-foto::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1.5px solid color-mix(in srgb,var(--accent2) 70%,transparent);border-radius:32px;z-index:-1}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.25) 35%,color-mix(in srgb,var(--deep) 92%,transparent) 100%),linear-gradient(90deg,color-mix(in srgb,var(--deep) 70%,transparent),transparent 70%)}
 .hero h1{font-size:clamp(2.3rem,6vw,4.6rem);font-weight:700;max-width:16ch;margin:18px 0 18px;text-wrap:balance}
 .hero p.sub{font-size:clamp(1.02rem,1.6vw,1.2rem);max-width:56ch;opacity:.92;margin-bottom:30px}
@@ -117,6 +124,15 @@ section{padding:clamp(70px,10vw,120px) 0}
 .gal figure{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
 .gal figure:nth-child(even){transform:translateY(28px)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gal.inteira figure{aspect-ratio:1/1;background:var(--soft)}
+.gal.inteira img{object-fit:contain}
+.gal.inteira figure:hover img{transform:none}
+.gal.inteira figure:nth-child(even),.gal.inteira figure.reveal.in:nth-child(even){transform:none}
+.dica-carrossel{display:none}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:start}
+.faq-grid .head{position:sticky;top:96px;margin-bottom:0}
+.faq-grid .faq{max-width:none}
+@media (min-width:901px){.bento .svc:last-child:not(.svc-foto){grid-column:span 2}}
 .gal figure:hover img{transform:scale(1.06)}
 .nota-foto{font-size:.8rem;color:var(--muted);margin-top:48px;text-align:center}
 /* reviews */
@@ -175,11 +191,26 @@ footer small{display:block;margin-top:6px;opacity:.7}
  .steps{grid-template-columns:1fr}
  .orc,.rev,.loc{grid-template-columns:1fr}
  .gal{grid-template-columns:1fr 1fr}
+ .faq-grid{grid-template-columns:1fr}
+ .faq-grid .head{position:static;margin-bottom:28px}
+ .hero.split .wrap{grid-template-columns:1fr}
+ .hero-foto{max-width:420px}
 }
 @media (max-width:600px){
  .top .wrap{height:62px}
  .nav .btn{display:none}
- .hero{padding:110px 0 120px;min-height:92svh}
+ .hero{padding:96px 0 56px;min-height:0}
+ .hero h1{margin:14px 0}
+ .hero-foto img{max-height:340px;aspect-ratio:4/3}
+ .hero-foto::before{display:none}
+ .steps li{text-align:center;padding:26px 22px}
+ .num{margin:0 auto 14px}
+ /* galerias viram carrossel */
+ .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:0 20px 8px;scrollbar-width:none}
+ .gal::-webkit-scrollbar{display:none}
+ .gal figure{flex:0 0 82%;scroll-snap-align:center}
+ .gal.inteira figure{aspect-ratio:1/1}
+ .dica-carrossel{display:block;text-align:center;font-size:.82rem;color:var(--muted);margin-top:10px}
  .ctas .btn{flex:1 1 100%}
  .bento{grid-template-columns:1fr}
  .big,.wide{grid-column:auto;grid-row:auto}
@@ -209,6 +240,7 @@ footer small{display:block;margin-top:6px;opacity:.7}
 <p class="sub fx">Seu pet volta limpinho, cheiroso e feliz. Atendimento tranquilo, produtos de qualidade e muito cuidado do começo ao fim.</p>
 <div class="ctas fx"><a class="btn btn-wa" href="https://wa.me/5547988463028?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Premium%20Pet%20Est%C3%A9tica%20Animal%20e%20gostaria%20de%20agendar%20banho." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z" fill="currentColor" stroke="none"/></svg> Agendar banho pelo WhatsApp</a><a class="btn btn-ghost" href="#servicos">Ver serviços</a></div>
 <ul class="chips fx"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg> Manuseio com carinho</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Produtos de qualidade</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Hora marcada</li></ul>
+
 </div></section>
 
 <section class="proof" aria-label="Números"><div class="wrap">
@@ -236,7 +268,7 @@ footer small{display:block;margin-top:6px;opacity:.7}
 <div><span class="eyebrow" style="color:var(--accent2)">Agende em 10 segundos</span><h2 class="h2">Monte seu pedido e mande pelo WhatsApp</h2><p class="lead">Escolha as opções e a mensagem já vai pronta. Respondemos rapidinho.</p></div>
 <form class="form" id="orc">
 <div><label class="t">Porte do pet</label><div class="pills"><label class="pill"><input type="radio" name="op" value="Pequeno" checked><span>Pequeno</span></label><label class="pill"><input type="radio" name="op" value="Médio" ><span>Médio</span></label><label class="pill"><input type="radio" name="op" value="Grande" ><span>Grande</span></label></div></div>
-<div><label class="t" for="sv">Serviço</label><select id="sv"><option>Banho completo</option><option>Tosa na tesoura</option><option>Tosa higiênica</option><option>Hidratação</option><option>Corte de unhas</option><option>Limpeza de ouvidos</option></select></div>
+<div><label class="t">Serviço</label><div class="pills"><label class="pill"><input type="radio" name="sv" value="Banho completo" checked><span>Banho completo</span></label><label class="pill"><input type="radio" name="sv" value="Tosa na tesoura" ><span>Tosa na tesoura</span></label><label class="pill"><input type="radio" name="sv" value="Tosa higiênica" ><span>Tosa higiênica</span></label><label class="pill"><input type="radio" name="sv" value="Hidratação" ><span>Hidratação</span></label><label class="pill"><input type="radio" name="sv" value="Corte de unhas" ><span>Corte de unhas</span></label><label class="pill"><input type="radio" name="sv" value="Limpeza de ouvidos" ><span>Limpeza de ouvidos</span></label></div></div>
 <div><label class="t" for="nm">Nome do pet</label><input id="nm" type="text" placeholder="Ex.: Thor" autocomplete="off"></div>
 <button class="btn btn-wa" type="submit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z" fill="currentColor" stroke="none"/></svg> Enviar pelo WhatsApp</button>
 </form>
@@ -246,6 +278,7 @@ footer small{display:block;margin-top:6px;opacity:.7}
 <section style="padding-top:0"><div class="wrap">
 <div class="head reveal"><span class="eyebrow">Galeria</span><h2 class="h2">Cuidado que dá para ver</h2></div>
 <div class="gal"><figure class="reveal" style="--d:0ms"><img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy"></figure><figure class="reveal" style="--d:80ms"><img src="https://images.unsplash.com/photo-1583534778255-5d67d3dcf95d?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy"></figure><figure class="reveal" style="--d:160ms"><img src="https://images.unsplash.com/photo-1772437883387-8076cf660c65?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy"></figure><figure class="reveal" style="--d:240ms"><img src="https://images.unsplash.com/photo-1581887936036-3f4f7f0b6679?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy"></figure></div>
+<p class="dica-carrossel">Arraste para o lado para ver mais →</p>
 <p class="nota-foto">Fotos ilustrativas. Na versão final entram as fotos reais do seu trabalho.</p>
 </div></section>
 
@@ -257,8 +290,10 @@ footer small{display:block;margin-top:6px;opacity:.7}
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
-<div class="head reveal"><span class="eyebrow">Dúvidas</span><h2 class="h2">Perguntas frequentes</h2></div>
+<div class="faq-grid">
+<div class="head reveal"><span class="eyebrow">Dúvidas</span><h2 class="h2">Perguntas frequentes</h2><p class="lead">Não encontrou sua resposta? Fale com a gente.</p><p style="margin-top:22px"><a class="btn btn-wa" href="https://wa.me/5547988463028?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Premium%20Pet%20Est%C3%A9tica%20Animal%20e%20gostaria%20de%20agendar%20banho." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z" fill="currentColor" stroke="none"/></svg> Tirar dúvida no WhatsApp</a></p></div>
 <div class="faq"><details class="reveal"><summary>Precisa agendar?<span class="plus"></span></summary><p>Sim, trabalhamos com hora marcada para seu pet não ficar esperando. Chame no WhatsApp e reserve.</p></details><details class="reveal"><summary>Quanto tempo demora?<span class="plus"></span></summary><p>Depende do porte e do serviço. Em média de 1h30 a 3h. Avisamos quando estiver pronto.</p></details><details class="reveal"><summary>Meu pet é agitado ou idoso, vocês atendem?<span class="plus"></span></summary><p>Sim. Respeitamos o tempo de cada um e fazemos pausas quando precisa.</p></details><details class="reveal"><summary>Quais formas de pagamento?<span class="plus"></span></summary><p>Pix, cartão e dinheiro. Confirme pelo WhatsApp.</p></details></div>
+</div>
 </div></section>
 
 <section id="local" style="padding-top:0"><div class="wrap">
@@ -302,7 +337,7 @@ const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 const step=n=>{const p=Math.min((n-t0)/dur,1),v=end*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec).replace('.',',');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
 document.getElementById('orc').addEventListener('submit',ev=>{ev.preventDefault();
-const op=document.querySelector('input[name=op]:checked')?.value||'';const sv=document.getElementById('sv').value;const nm=document.getElementById('nm').value.trim();
+const op=document.querySelector('input[name=op]:checked')?.value||'';const sv=document.querySelector('input[name=sv]:checked')?.value||'';const nm=document.getElementById('nm').value.trim();
 const txt='Olá! Vim pelo site da '+"Premium Pet Estética Animal"+'.\n'+"Porte do pet"+': '+op+'\nServiço: '+sv+(nm?'\n'+"Nome do pet"+': '+nm:'');
 open('https://wa.me/5547988463028?text='+encodeURIComponent(txt),'_blank','noopener');});
 })();
